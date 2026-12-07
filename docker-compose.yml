@@ -22,6 +22,8 @@ services:
   redis:
     image: redis:7-alpine
     restart: unless-stopped
+    # BullMQ yêu cầu noeviction (không tự xoá key khi đầy bộ nhớ); AOF để không mất job khi restart
+    command: ["redis-server", "--maxmemory-policy", "noeviction", "--appendonly", "yes"]
     ports:
       - "${REDIS_PORT:-6379}:6379"
     volumes:
