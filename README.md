@@ -1,4 +1,5 @@
 # ai-job-infra
+[![CI](https://github.com/HuynhHHuy/ai-job-infra/actions/workflows/ci.yml/badge.svg)](https://github.com/HuynhHHuy/ai-job-infra/actions/workflows/ci.yml)
 
 Hạ tầng cho **AI Job Platform**: môi trường chạy local bằng Docker Compose, sau này thêm cấu hình deploy.
 
