@@ -35,6 +35,14 @@ jobs:
             psql -U aijob -d aijob -tAc "SELECT extname FROM pg_extension WHERE extname = 'vector';" \
             | grep -qx vector
 
+      - name: Check RustFS S3 API and console
+        run: |
+          for i in $(seq 1 30); do
+            curl -fsS http://localhost:9000/health && curl -fsS http://localhost:9001/rustfs/console/health && exit 0
+            sleep 2
+          done
+          exit 1
+
       - name: Show status
         if: always()
         run: docker compose ps
