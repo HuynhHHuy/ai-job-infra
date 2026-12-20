@@ -20,7 +20,7 @@ services:
       retries: 10
 
   redis:
-    image: redis:7-alpine
+    image: redis:8-alpine
     restart: unless-stopped
     # BullMQ yêu cầu noeviction (không tự xoá key khi đầy bộ nhớ); AOF để không mất job khi restart
     command: ["redis-server", "--maxmemory-policy", "noeviction", "--appendonly", "yes"]
